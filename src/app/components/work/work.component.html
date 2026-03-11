@@ -1,0 +1,76 @@
+<!-- 
+* File: home.component.html
+* Author: Ewemor Martin
+* Copyright: 2026, Ewemor Martin
+* Group: Szoft II-N
+* Date: 2026-03-11
+* Github: https://github.com/ewemormartin/
+* Licenc: MIT
+-->
+
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow">
+      <div class="card-header bg-success text-white">
+        <h4 class="mb-0 text-center">Munkaidő rögzítése</h4>
+      </div>
+      <div class="card-body p-4">
+        <form [formGroup]="workForm" (ngSubmit)="onSave()">
+          
+          <!-- Projekt -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Projekt neve</label>
+            <input type="text" formControlName="projectName" class="form-control" 
+                   [class.is-invalid]="workForm.get('projectName')?.touched && workForm.get('projectName')?.invalid"
+                   placeholder="Adja meg a projekt nevét">
+            @if (workForm.get('projectName')?.touched && workForm.get('projectName')?.invalid) {
+              <div class="invalid-feedback">A név kötelező és legalább 3 karakter!</div>
+            }
+          </div>
+
+          <div class="row">
+            <!-- Dátum -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Dátum</label>
+              <input type="date" formControlName="workDate" class="form-control"
+                     [class.is-invalid]="workForm.get('workDate')?.touched && workForm.get('workDate')?.invalid">
+              @if (workForm.get('workDate')?.touched && workForm.get('workDate')?.invalid) {
+                <div class="invalid-feedback">Nem lehet jövőbeli dátum!</div>
+              }
+            </div>
+
+            <!-- Órák -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Ledolgozott órák</label>
+              <input type="number" step="0.5" formControlName="workHours" class="form-control"
+                     [class.is-invalid]="workForm.get('workHours')?.touched && workForm.get('workHours')?.invalid">
+              @if (workForm.get('workHours')?.touched && workForm.get('workHours')?.invalid) {
+                <div class="invalid-feedback">0.5 és 12 óra között!</div>
+              }
+            </div>
+          </div>
+
+          <!-- Leírás -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Leírás</label>
+            <textarea formControlName="description" class="form-control" rows="3"
+                      [class.is-invalid]="workForm.get('description')?.touched && workForm.get('description')?.invalid"
+                      placeholder="Milyen feladatot végzett?"></textarea>
+            @if (workForm.get('description')?.touched && workForm.get('description')?.invalid) {
+              <div class="invalid-feedback">Maximum 30 karakter lehet!</div>
+            }
+          </div>
+
+          <!-- Gomb -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success btn-lg" [disabled]="workForm.invalid">
+              Regisztráció
+            </button>
+          </div>
+          
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
